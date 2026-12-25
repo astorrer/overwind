@@ -13,8 +13,15 @@
 <script type="module" src="page.js"></script>
 </head>
 <body>
+<nav class="bar" aria-label="Site">
+  <div>
+    <a class="name" href="./" aria-current="page">Overwind</a>
+    <a href="./#install">Install</a>
+    <a href="guide.html">Guide</a>
+  </div>
+</nav>
 <header>
-  <h1>Overwind</h1>
+  <h1>More from your PS135</h1>
   <p class="lead">Add RAW files, manual ISO and manual shutter speed to the PS135 camera's own firmware. Your files stay on this computer.</p>
 </header>
 
@@ -35,7 +42,8 @@
     <li><strong>Manual ISO and shutter speed</strong> ISO 100 to 3200 and 1/30 to 1/1000. Set one, both or neither.</li>
     <li><strong>A clearer screen</strong> It shows what your next photo will use, in plainer letters. Flash settings show their ISO in place of names like MID.</li>
   </ul>
-  <p>The screen and two buttons change, so <a href="guide.html">see how it works</a> before you install it. Leave RAW off and the rest on AUTO, and the camera shoots the way it did before. The Rewindpix app still works.</p>
+  <p>The screen and two buttons change, so look at the guide before you install it. Leave RAW off and the rest on AUTO, and the camera shoots the way it did before. The Rewindpix app still works.</p>
+  <p class="go"><a class="button" href="guide.html">See how it works</a> <a class="button quiet" href="#install">Install it</a></p>
 </section>
 
 <section>
@@ -47,8 +55,10 @@
   <p>Nothing else has been tried. New official firmware won't work here until it has been tested and added.</p>
 </section>
 
-<section>
-  <h2><span>1</span> Open the official firmware</h2>
+<section id="install">
+  <h2>Install</h2>
+<section class="step">
+  <h3><span>1</span> Open the official firmware</h3>
   <p>Download the Windows updater, version 0.3.5, from the <a href="https://rewindpix.com/pages/faq-spec-manual" rel="noreferrer">Rewindpix support page</a>. Then open the ZIP here, on any kind of computer. The updater is only read, never run.</p>
   <label id="drop" class="drop">
     <input type="file" id="file" accept=".zip,.exe,.bin">
@@ -58,8 +68,8 @@
   <p id="found" class="status" role="status"></p>
 </section>
 
-<section>
-  <h2><span>2</span> Make the file</h2>
+<section class="step">
+  <h3><span>2</span> Make the file</h3>
   <label class="agree"><input type="checkbox" id="understood"> <span>I understand this could stop my camera from working.</span></label>
   <button id="make" type="button" disabled>Make the patched firmware</button>
   <p id="made" class="status" role="status"></p>
@@ -69,8 +79,8 @@
   </div>
 </section>
 
-<section>
-  <h2><span>3</span> Install it</h2>
+<section class="step">
+  <h3><span>3</span> Put it on your camera</h3>
   <ol>
     <li>Your camera should already be on V1.2.5. If it isn't, update it with the official updater first.</li>
     <li>Charge the battery, connect the camera over USB and copy your photos off it.</li>
@@ -78,8 +88,9 @@
     <li>Eject the camera safely and unplug it.</li>
     <li>Wind it to turn it on. Leave it alone until the red light stops flashing, about 30 seconds.</li>
     <li>Turn it off and on again, wait 10 seconds, then take a photo and check that it saved.</li>
-    <li>Keep <a href="guide.html">the guide</a> at hand. The camera will look a little different.</li>
+    <li>Keep <a href="guide.html" target="_blank">the guide</a> at hand. The camera will look a little different.</li>
   </ol>
+</section>
 </section>
 
 <section>
