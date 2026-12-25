@@ -43,11 +43,21 @@ figcaption { color: var(--soft); font-size: .95rem; margin-top: .4rem; }
 .guide .bar div, .guide header, .guide main, .guide footer { max-width: 48rem; }
 .camera { margin-top: 1rem; }
 .camera svg { display: block; width: 100%; height: auto; }
-.camera .edge { stroke: #55595e; stroke-width: 3; }
-.camera .label { fill: #d8d6d0; font: 500 44px system-ui, sans-serif; }
+.camera svg { --b1: #383a3d; --b2: #27292b; --b3: #1d1f21; --d1: #0f1011; --d2: #2a2c2f; --edge: #55595e; --print: #d8d6d0; }
+.b1 { stop-color: var(--b1); } .b2 { stop-color: var(--b2); } .b3 { stop-color: var(--b3); }
+.d1 { stop-color: var(--d1); } .d2 { stop-color: var(--d2); }
+.camera .edge { stroke: var(--edge); stroke-width: 3; }
+.camera .collar { fill: var(--b3); stroke: var(--edge); stroke-width: 3; }
+.camera .fold { stroke: var(--edge); }
+.camera .label { fill: var(--print); font: 500 44px system-ui, sans-serif; }
 .camera .key { fill: #111213; stroke: var(--accent); stroke-width: 7; }
 .camera .icon { fill: none; stroke: #f1efe9; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
 .camera .icon circle { fill: #f1efe9; stroke: none; }
+/* A black camera is lost on a dark page. */
+@media (prefers-color-scheme: dark) {
+  .camera svg { --b1: #f6ecd9; --b2: #eadfc9; --b3: #d9cdb5; --d1: #a99d86; --d2: #d3c7af; --edge: #b3a78f; --print: #2b2823; }
+  .camera .key { stroke: #c8502c; }
+}
 .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .keys > div { background: var(--card); border: 2px solid var(--accent); border-radius: .5rem; padding: .9rem 1.1rem; }
 .keys dl, .fine { margin: 0; }
