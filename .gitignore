@@ -1,0 +1,6 @@
+*.bin
+*.stock
+*.zip
+*.exe
+node_modules/
+__pycache__/

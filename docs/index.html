@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>PS135 patcher</title>
+<meta name="description" content="Add RAW files, manual ISO and shutter speed to the PS135 camera's own firmware, in your browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="page.js"></script>
+</head>
+<body>
+<header>
+  <h1>PS135 patcher</h1>
+  <p class="lead">Add RAW files, manual ISO and manual shutter speed to your camera's own firmware. Your files stay on this computer.</p>
+</header>
+
+<main>
+<aside>
+  <h2>Read this first</h2>
+  <p>This has been tested on <strong>one camera</strong>. A bad update could leave yours unable to start, and nobody has shown yet that a PS135 can be brought back from that. It is unofficial, comes with no warranty, and may affect the one you have from Rewindpix.</p>
+</aside>
+
+<section>
+  <h2><span>1</span> Open the official firmware</h2>
+  <p>Download the Windows updater, version 0.3.5, from the <a href="https://rewindpix.com/pages/faq-spec-manual" rel="noreferrer">Rewindpix support page</a>. Then open the ZIP here, on any kind of computer. The updater is only read, never run.</p>
+  <label id="drop" class="drop">
+    <input type="file" id="file" accept=".zip,.exe,.bin">
+    <strong>Choose the updater</strong>
+    <span>or drop it here. A V1.2.5 .bin file works too.</span>
+  </label>
+  <p id="found" class="status" role="status"></p>
+</section>
+
+<section>
+  <h2><span>2</span> Choose what to add</h2>
+  <div class="options">
+    <label><input type="checkbox" name="option" value="raw" id="raw" checked>
+      <span><strong>RAW files</strong> Every photo also saves the sensor's 10-bit RAW, 13 MB each, in a RAW folder. The shutter stays locked for 2 to 3 seconds while it saves. Double-tap M to turn it off or on. Few apps can open these files yet.</span></label>
+    <label><input type="checkbox" name="option" value="manual" id="manual" checked>
+      <span><strong>Manual ISO and shutter</strong> With the flash off, double-tap Wi-Fi to set the ISO, 100 to 3200. Then hold Wi-Fi to set the shutter, 1/30 to 1/1000. Both return to AUTO when the camera turns on. Needs the clearer screen.</span></label>
+    <label><input type="checkbox" name="option" value="screen" id="screen" checked>
+      <span><strong>Clearer screen</strong> Flash settings show their ISO, such as ISO 350 in place of MID. The photo screen is tidier.</span></label>
+    <label><input type="checkbox" name="option" value="font" id="font" checked>
+      <span><strong>Plain font</strong> Sans-serif letters in place of the serif ones.</span></label>
+  </div>
+</section>
+
+<section>
+  <h2><span>3</span> Make the file</h2>
+  <label class="agree"><input type="checkbox" id="understood"> <span>I understand this could stop my camera from working.</span></label>
+  <button id="make" type="button" disabled>Make the patched firmware</button>
+  <p id="made" class="status" role="status"></p>
+  <div id="done" hidden>
+    <a id="save" class="button" download="FW_X94A.bin">Save FW_X94A.bin</a>
+    <p class="sum">SHA-256 <code id="sum"></code></p>
+  </div>
+</section>
+
+<section>
+  <h2><span>4</span> Install it</h2>
+  <ol>
+    <li>Your camera should already be on V1.2.5. If it isn't, update it with the official updater first.</li>
+    <li>Charge the battery, connect the camera over USB and copy your photos off it.</li>
+    <li>Copy the file onto the camera, next to the DCIM folder. It must be named exactly <code>FW_X94A.bin</code>, so check your browser didn't add a (1).</li>
+    <li>Eject the camera safely and unplug it.</li>
+    <li>Wind it to turn it on. Leave it alone until the red light stops flashing, about 30 seconds.</li>
+    <li>Take a photo and check that it saved.</li>
+  </ol>
+</section>
+
+<section>
+  <h2>Going back</h2>
+  <p>Install the official V1.2.5 with Rewindpix's updater. That should replace everything added here, as should any later official update, but going back has not been tried yet. The patched camera still calls itself V1.2.5.</p>
+</section>
+
+<section>
+  <h2>What it changes</h2>
+  <p>Only the camera's main program. The part that starts the camera and installs updates stays as it was, and so do Wi-Fi and the way JPEGs are developed. Every combination was tested in an emulator. All four options together have also run on a real camera. This page checks that the finished file is exactly one of those builds, and won't let you save anything else.</p>
+</section>
+</main>
+
+<footer>
+  <p>Not made or endorsed by Rewindpix. This page contains no Rewindpix firmware. Packing uses <a href="https://tukaani.org/xz/" rel="noreferrer">liblzma</a>.</p>
+</footer>
+</body>
+</html>
