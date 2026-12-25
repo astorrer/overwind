@@ -45,8 +45,7 @@ the official version number. Installing the official file again removes it.
 
 Installing any firmware clears the film simulations and the clock. Connect to the
 Rewindpix app afterwards, which sets the clock by itself, and load the film simulations
-again. Until then the camera only says C1, C2 or
-C3, and photos get the wrong date.
+again. Until then the camera only says C1, C2 or C3, and photos get the wrong date.
 
 Not tried on a camera: turning it off during a save, CARD FULL with RAW on, a low
 battery, and every shutter time (1/30 and 1/250 have been).
@@ -64,6 +63,7 @@ microseconds at 0x20. Both match when the files show the same frame.
 | --- | --- |
 | `docs/` | The page. `find.js` finds the firmware inside the updater, `patcher.js` patches it, `releases.json` has the changes |
 | `docs/guide.html`, `docs/screens/` | How to use the patched camera. The screens come from the emulator: `uv run --script patch/screens.py --update` |
+| `docs/tips.html` | What we know about the camera's files, names and webcam mode |
 | `packer/` | Source of `docs/packer.wasm`: liblzma 5.8.4, so the packed bytes are always the same |
 | `patch/` | Source of the patch, in four layers, and its tests |
 | `tests/` | Tests of the page's code |

@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>PS135 tips: files, RAW and webcam</title>
+<meta name="description" content="Unofficial. Where a PS135 keeps your unfiltered photos and RAW files, what the file names mean, and how to use it as a webcam.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<p class="note">Unofficial. Not made by, endorsed by or connected to Rewindpix.</p>
+<nav class="bar" aria-label="Site">
+  <div>
+    <a class="name" href="./">Overwind</a>
+    <a href="./#install">Install</a>
+    <a href="guide.html">Guide</a>
+    <a href="tips.html" aria-current="page">Tips</a>
+  </div>
+</nav>
+<header>
+  <h1>Good to know</h1>
+  <p class="lead">Things we found out about the PS135 along the way. Only the RAW parts need Overwind.</p>
+  <nav class="jump" aria-label="On this page">
+    <a href="#unfiltered">Unfiltered photos</a>
+    <a href="#names">File names</a>
+    <a href="#folders">Folders</a>
+    <a href="#raw">RAW files</a>
+    <a href="#webcam">Webcam</a>
+    <a href="#more">More</a>
+  </nav>
+</header>
+
+<main>
+<section aria-labelledby="unfiltered">
+  <h2 id="unfiltered">Your unfiltered photos stay on the camera</h2>
+  <p>In film mode, the camera saves a plain JPEG with no film look. The look is added later, by the app. <strong>Unloading the roll doesn't remove that plain JPEG.</strong> It stays in the <code>Original_Film</code> folder until you delete it yourself or format the card.</p>
+  <p>So if you lose a roll in the app, or want to try another look, connect the camera over USB and copy the originals from there.</p>
+  <p>In-camera mode is different. The look is part of the JPEG, and there is no plain copy. With Overwind, the RAW file is your unfiltered version.</p>
+</section>
+
+<section aria-labelledby="names">
+  <h2 id="names">What the file names mean</h2>
+  <dl class="parts">
+    <div><dt>DCIM</dt><dd>Always the same</dd></div>
+    <div><dt>12252026</dt><dd>Month, day, year</dd></div>
+    <div><dt>BW</dt><dd>The film</dd></div>
+    <div><dt>_0036</dt><dd>Photo number</dd></div>
+    <div><dt>.JPG</dt><dd>JPEG or RAW</dd></div>
+  </dl>
+  <ul>
+    <li><strong>The film</strong> is the name on the camera's screen when you took the photo. In in-camera mode it is the look, such as <code>SUNNY-WARM</code>.</li>
+    <li><strong>C1, C2 or C3 in its place</strong> means no film simulation was loaded. <a href="guide.html#fine">Load them in the app</a>.</li>
+    <li><strong>The date</strong> comes from the camera's clock. If it says 01012026, the clock was reset, for example by an update. Connecting to the app sets it.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="folders">
+  <h2 id="folders">Where everything is</h2>
+  <table class="where">
+    <thead><tr><th>Folder</th><th>What is in it</th></tr></thead>
+    <tbody>
+      <tr><td><code>DCIM/<wbr>Original_Film</code></td><td>Film mode photos, without the film look</td></tr>
+      <tr><td><code>DCIM/<wbr>In_Camera_Mode</code></td><td>In-camera photos, with the look already added</td></tr>
+      <tr><td><code>DCIM/<wbr>._FILM</code></td><td>The roll you are shooting now, for the app to unload. It is hidden. Leave it alone.</td></tr>
+      <tr><td><code>RAW</code> <span class="tag">Overwind</span></td><td>RAW files from both modes</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="raw">
+  <h2 id="raw">Finding the RAW for a photo <span class="tag">Overwind</span></h2>
+  <p>RAW files are in the <code>RAW</code> folder, next to DCIM.</p>
+  <p><strong>In-camera mode:</strong> the RAW and the JPEG have the same name.</p>
+  <p><strong>Film mode:</strong> the numbers are different. The RAW counts from 1 on each roll, and the original keeps counting from roll to roll. To pair them, sort by time. They are saved within a second or two of each other.</p>
+  <table>
+    <thead><tr><th>RAW</th><th>Original_Film</th></tr></thead>
+    <tbody>
+      <tr><td>…BW<b>_0001</b>.RAW</td><td>…BW<b>_0036</b>.JPG</td></tr>
+      <tr><td>…GLEXP<b>_0002</b>.RAW</td><td>…GLEXP<b>_0037</b>.JPG</td></tr>
+      <tr><td>…PT400<b>_0003</b>.RAW</td><td>…PT400<b>_0038</b>.JPG</td></tr>
+    </tbody>
+  </table>
+  <ul>
+    <li><strong>Copy them off after each roll.</strong> If a second roll that day gives a photo the same name, its RAW ends in <code>.RA1</code>, then <code>.RA2</code>, up to <code>.RA9</code>. After that no RAW is saved for that name.</li>
+    <li><strong>They take space.</strong> Each is 13 MB, so an 8 GB card holds roughly 500 photos with RAW on.</li>
+    <li><strong>For developers:</strong> 4000 × 2668 pixels, 10-bit packed, four pixels in five bytes with the low bits first, 5000 bytes per row, RGGB, black near 64.</li>
+  </ul>
+</section>
+
+<section aria-labelledby="webcam">
+  <h2 id="webcam">It is also a webcam</h2>
+  <ol>
+    <li>Turn the camera off and take the memory card out.</li>
+    <li>Turn it on and connect it to a computer over USB. The screen says PC CAM.</li>
+    <li>Pick it in your video app. It may be called DEMO1.</li>
+  </ol>
+  <p>It offers 1080p and 720p at 30 frames a second. It also claims to have a microphone, but ours recorded nothing, so use another one.</p>
+  <p>We have only connected it to a Linux computer. It uses the standard webcam driver there, so Windows and Mac may work too. Put the card back in to use it as a camera again.</p>
+</section>
+
+<section aria-labelledby="more">
+  <h2 id="more">More</h2>
+  <dl class="fine">
+    <dt>In-camera photos don't use up film</dt>
+    <dd>They have their own count, on the right of the screen. The roll count stays where it is.</dd>
+    <dt>It turns itself off</dt>
+    <dd>After 3 minutes. Wind it to turn it on again.</dd>
+    <dt>There is a reset hole</dt>
+    <dd>It is in the bottom cover. If the camera is stuck, press inside it with a SIM card pin. Never do this during an update.</dd>
+  </dl>
+  <p class="go"><a class="button" href="guide.html">See what the buttons do</a></p>
+</section>
+</main>
+
+<footer>
+  <p>Seen on one PS135 Alloy. Other firmware may differ. Overwind is not made by, endorsed by or connected to Rewindpix.</p>
+</footer>
+</body>
+</html>
