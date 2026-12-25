@@ -41,6 +41,11 @@ enum {
 
 extern volatile u32 jpegs_queued, jpegs_written, photo_running, writer_running, writer_flag;
 extern const char jpeg_path[0x4F];
+#ifdef WITH_SWITCH
+extern volatile u32 originals; /* Files in Original_Film, counted after each photo */
+extern const char number_format[]; /* "%04d.JPG", the end of stock's own name for those */
+int format(char *out, u32 size, const char *how, ...);
+#endif
 
 int sensor_get(u32 sensor, u32 property, u32 *value);
 int raw_pull(u32 path, u32 *frame, int wait);
@@ -209,25 +214,36 @@ static int put(u32 file, const char *data, u32 size)
     return photo_running && !file_write(file, data, &done, 0, 0) && done == size;
 }
 
-/* A:\DCIM\...\NAME.JPG becomes A:\RAW\NAME.RAW. Returns where the last letter is. */
+/* A:\DCIM\...\NAME.JPG becomes A:\RAW\NAME.RAW. Returns where the last letter is. The
+ * roll's own copy, in ._FILM, is numbered from 1 on each roll. Stock then numbers the
+ * lasting copy in Original_Film by the files there, so give the RAW that number. Only the
+ * JPEG writer task counts them, after making that copy and before it writes another JPEG. */
 static char *raw_name(char *out)
 {
-    const char *from = jpeg_path;
-    int end = 0;
-    while (end < 0x4F && jpeg_path[end])
-        if (jpeg_path[end++] == '\\')
-            from = jpeg_path + end;
-    int length = jpeg_path + end - from - 4;
-    if (length <= 0 || from[length] != '.')
+    char *to = out;
+    int film = 0;
+    for (const char *from = jpeg_path; from < jpeg_path + 0x4F && *from; from++) {
+        if (*from == '\\') {
+            film = *out == '.';
+            to = out;
+        } else {
+            *to++ = *from;
+        }
+    }
+    to -= 4;
+    if (to <= out || *to != '.')
         return 0;
-    for (int i = 0; i <= length; i++)
-        out[i] = from[i];
-    out += length;
-    out[1] = 'R';
-    out[2] = 'A';
-    out[3] = 'W';
-    out[4] = 0;
-    return out + 3;
+#ifdef WITH_SWITCH
+    if (film && to - out > 4)
+        format(to - 4, 9, number_format, originals + 1);
+#else
+    (void)film;
+#endif
+    to[1] = 'R';
+    to[2] = 'A';
+    to[3] = 'W';
+    to[4] = 0;
+    return to + 3;
 }
 
 static void store(const struct kept *kept, const u32 *picture)

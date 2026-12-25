@@ -73,19 +73,9 @@
 
 <section aria-labelledby="raw">
   <h2 id="raw">Finding the RAW for a photo <span class="tag">Overwind</span></h2>
-  <p>RAW files are in the <code>RAW</code> folder, next to DCIM.</p>
-  <p><strong>In-camera mode:</strong> the RAW and the JPEG have the same name.</p>
-  <p><strong>Film mode:</strong> the numbers are different. The RAW counts from 1 on each roll, and the original keeps counting from roll to roll. To pair them, sort by time. They are saved within a second or two of each other.</p>
-  <table>
-    <thead><tr><th>RAW</th><th>Original_Film</th></tr></thead>
-    <tbody>
-      <tr><td>…BW<b>_0001</b>.RAW</td><td>…BW<b>_0036</b>.JPG</td></tr>
-      <tr><td>…GLEXP<b>_0002</b>.RAW</td><td>…GLEXP<b>_0037</b>.JPG</td></tr>
-      <tr><td>…PT400<b>_0003</b>.RAW</td><td>…PT400<b>_0038</b>.JPG</td></tr>
-    </tbody>
-  </table>
+  <p>RAW files are in the <code>RAW</code> folder, next to DCIM. <strong>A RAW has the same name as its JPEG</strong>, in <code>Original_Film</code> or <code>In_Camera_Mode</code>, so <code>DCIM12252026BW_0036.RAW</code> goes with <code>DCIM12252026BW_0036.JPG</code>.</p>
   <ul>
-    <li><strong>Copy them off after each roll.</strong> If a second roll that day gives a photo the same name, its RAW ends in <code>.RA1</code>, then <code>.RA2</code>, up to <code>.RA9</code>. After that no RAW is saved for that name.</li>
+    <li><strong>Clear the folders together.</strong> The camera numbers new film photos by how many are in <code>Original_Film</code>. Copy everything off, then empty that folder and <code>RAW</code> at the same time. If a RAW name is already taken, the new one ends in <code>.RA1</code> to <code>.RA9</code> instead.</li>
     <li><strong>They take space.</strong> Each is 13 MB, so an 8 GB card holds roughly 500 photos with RAW on.</li>
     <li><strong>For developers:</strong> 4000 × 2668 pixels, 10-bit packed, four pixels in five bytes with the low bits first, 5000 bytes per row, RGGB, black near 64.</li>
   </ul>

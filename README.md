@@ -26,7 +26,7 @@ on the list once the patch has been ported to it, tested, and run on a real came
 ## What the patch does
 
 - **RAW.** Each still also saves the sensor's 10-bit RAW as `A:\RAW\<photo name>.RAW`,
-  after the JPEG. The shutter stays locked for 2 to 3 seconds until it is done, so wait
+  after the JPEG. Film photos get the name of the copy in `Original_Film`. The shutter stays locked for 2 to 3 seconds until it is done, so wait
   before turning the camera off. Double-tapping M turns RAW off or on, and the camera
   remembers it. A small RAW beside the battery shows when it is on. A single tap on M now
   waits half a second for a second one. With under 25 MB free, the shutter shows the

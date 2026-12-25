@@ -35,6 +35,9 @@ SWITCH = "V1.2.5"
 KEY_MODE, KEY_MODE_EVENT = 0x43A914, 0x11060104  # The stock handler for a tap on M
 READ_BUTTONS = 0x4469A0  # The call for everything but the shutter
 CARD_FULL = 0x43B67C  # Where a press of the shutter asks if the card is full
+ORIGINAL_NAME = (
+    b"A:\\DCIM\\Original_Film\\%s%04d.JPG\0"  # Numbered by the files there, plus 1
+)
 SWITCH_CALLED = {
     "card_check": CARD_FULL,
     "read_buttons": READ_BUTTONS,
@@ -48,6 +51,7 @@ SWITCH_CALLED = {
     "setting": 0x43A9DC,
     "save_settings": 0x441530,
     "draw_screen": 0x43B00C,
+    "format": 0x417368,
 }
 # A place for a picture on the main screen, and two picture numbers, that stock leaves
 # empty. Between the exposure setting and the battery.
@@ -210,6 +214,12 @@ def addresses(app, version):
             word(app, relative(app, 0x43A7D8, 0x43A7E0) + loaded(app, 0x43A854)) - BASE
         )
         found["taps"] = screen(app)[0] + SPARE
+        name = relative(app, 0x417344, 0x417358)
+        if not app.startswith(ORIGINAL_NAME, name):
+            raise ValueError("The film originals are not named where expected")
+        found["number_format"] = name + ORIGINAL_NAME.index(b"%04d")
+        table = relative(app, 0x417248, 0x417258)
+        found["originals"] = word(app, table + loaded(app, 0x41733C)) - BASE
     return found
 
 

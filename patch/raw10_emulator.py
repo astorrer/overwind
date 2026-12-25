@@ -19,7 +19,9 @@ from firmware_emulator import BASE, RETURN
 from raw10_patch import addresses, loaded, target
 from unicorn import UC_HOOK_CODE, UC_HOOK_MEM_WRITE, UC_PROT_ALL
 from unicorn.arm_const import (
+    UC_ARM_REG_C1_C0_2,
     UC_ARM_REG_FP,
+    UC_ARM_REG_FPEXC,
     UC_ARM_REG_LR,
     UC_ARM_REG_PC,
     UC_ARM_REG_R0,
@@ -47,6 +49,8 @@ TAPPED_TWICE = 0x110601FF
 ROOM = 0x1800000  # Free space the shutter asks for with RAW on
 JPEG = r"A:\DCIM\100MEDIA\DCIM12242026GOLD_0007.JPG"
 RAW = r"A:\RAW\DCIM12242026GOLD_0007.RAW"
+FILM = r"A:\DCIM\._FILM\DCIM12242026GOLD_0007.JPG"
+ORIGINAL = r"A:\DCIM\Original_Film\DCIM12242026GOLD_%04d.JPG"
 SPEED = 8_500_000  # Bytes per second
 CARD = 1 << 30
 
@@ -228,6 +232,10 @@ class Rehearsal:
         assert flag == FLAG_ID
         return self.flags & bits
 
+    def format(self, out, size, how, number):
+        assert self.text(how) == "%04d.JPG"
+        self.cpu.mem_write(out, (b"%04d.JPG" % number)[: size - 1] + b"\0")
+
     def setting(self, index, *_):
         return self.settings.get(index, 0)
 
@@ -244,7 +252,8 @@ class Rehearsal:
         self.cpu.mem_write(out, struct.pack("<3I", 0x9A0000, 5_000_000, 0))
 
     def store_jpeg(self, _, size, *__):
-        self.cpu.mem_write(self.at["jpeg_path"], JPEG.encode().ljust(0x4F, b"\0"))
+        path = self.trouble.get("path", JPEG).encode()
+        self.cpu.mem_write(self.at["jpeg_path"], path.ljust(0x4F, b"\0"))
         failed = self.trouble.get("jpeg fails", False)
         if not failed:
             self.files[JPEG] = b"jpeg"
@@ -525,6 +534,91 @@ class PatchTests(unittest.TestCase):
         for version in self.each():
             camera = self.check(version, True, free=ROOM)
             self.assertGreater(camera.free, 4_000_000)
+
+    def original(self, camera, name):
+        """What stock code calls the lasting copy of this film photo."""
+        cam = stock.Camera("V1.2.5")
+        cpu, made = cam.cpu, []
+        cpu.mem_map(0x91D000, 0x53000, UC_PROT_ALL)
+        cpu.mem_map(0x990000, 0x110000, UC_PROT_ALL)
+        cam.put(camera.at["originals"], camera.word(camera.at["originals"]))
+        entry, path, short = (stock.STACK - at for at in (0x8000, 0x7F00, 0x7E00))
+        cpu.mem_write(path, name.encode() + b"\0")
+        cpu.mem_write(short, name.rsplit("\\")[-1].encode() + b"\0")
+        cam.put(entry + 0x14, short)
+        cam.put(entry + 0x18, path)
+        copy, answers = 0x353C64, {0x4329F8: 1, 0x383574: 1, 0x3835F4: entry}
+        answers |= {0x406EC4: 0x9A0000, copy: 0, 0x406F98: 0, 0x3837E8: 0}
+        answers |= {0x908FC: 0, 0x313AC: 1}
+
+        def model(uc, address, *_):
+            if address - BASE == copy:
+                request = uc.reg_read(UC_ARM_REG_R0)
+                source, to = (camera_word(uc, request + at) for at in (0x10, 0x14))
+                made.extend(
+                    bytes(uc.mem_read(at, 0x40)).split(b"\0")[0].decode()
+                    for at in (source, to)
+                )
+            uc.reg_write(UC_ARM_REG_R0, answers[address - BASE])
+            uc.reg_write(UC_ARM_REG_PC, uc.reg_read(UC_ARM_REG_LR))
+
+        def camera_word(uc, address):
+            return int.from_bytes(uc.mem_read(address, 4), "little")
+
+        for at in answers:
+            cpu.hook_add(UC_HOOK_CODE, model, begin=BASE + at, end=BASE + at)
+        cpu.reg_write(UC_ARM_REG_C1_C0_2, 0xF << 20)  # Floating point on, for printf
+        cpu.reg_write(UC_ARM_REG_FPEXC, 1 << 30)
+        cam.run(0x41723C)
+        self.assertEqual(made[0], name)
+        return made[1]
+
+    def test_film_raw_gets_the_number_of_the_original(self):
+        for count in (0, 6, 9, 35, 99, 999, 9998):
+            with self.subTest(count=count):
+                camera = Rehearsal(raw10_patch.SWITCH, path=FILM)
+                camera.cam.put(camera.at["originals"], count)
+                camera.shoot()
+                original = self.original(camera, FILM)
+                self.assertEqual(original, ORIGINAL % (count + 1))
+                name = original.split("\\")[-1].replace("JPG", "RAW")
+                self.assertEqual(list(camera.files), [JPEG, "A:\\RAW\\" + name])
+
+    def test_other_photos_keep_their_number(self):
+        camera = Rehearsal(raw10_patch.SWITCH, path=JPEG)
+        camera.cam.put(camera.at["originals"], 35)
+        camera.shoot()
+        self.assertEqual(list(camera.files), [JPEG, RAW])
+
+    def test_two_rolls_in_a_day_never_share_a_name(self):
+        """The roll starts from 1 again. The count goes on, as stock's own does."""
+        camera, count = Rehearsal(raw10_patch.SWITCH), 35
+        told = []
+
+        def tell(event, *_):
+            """Stock copies the photo and counts again before the next can be written."""
+            nonlocal count
+            camera.note("tell", event)
+            if event == 7:
+                told.append(self.original(camera, camera.trouble["path"]))
+                count += 1
+                camera.cam.put(camera.at["originals"], count)
+
+        camera.tell = tell
+        camera.cam.put(camera.at["originals"], count)
+        for frame in (1, 2, 3, 1, 2, 3):
+            camera.trouble["path"] = FILM.replace("0007", f"{frame:04d}")
+            camera.shoot()
+        self.assertEqual(told, [ORIGINAL % i for i in range(36, 42)])
+        self.assertEqual(
+            [i.split("\\")[-1][:-4] for i in camera.files if i != JPEG],
+            [i.split("\\")[-1][:-4] for i in told],
+        )
+
+    def test_stock_counts_the_originals_right_after_the_copy(self):
+        app = stock.application(raw10_patch.SWITCH)
+        self.assertEqual(target(app, 0x41A150), 0x41723C)  # Copy
+        self.assertEqual(target(app, 0x41A154), 0x41665C)  # Count
 
     def test_card_full_before_the_jpeg(self):
         for version in self.each():
