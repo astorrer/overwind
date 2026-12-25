@@ -87,7 +87,8 @@
     <li>Copy the file onto the camera, next to the DCIM folder. It must be named exactly <code>FW_X94A.bin</code>, so check your browser didn't add a (1).</li>
     <li>Eject the camera safely and unplug it.</li>
     <li>Wind it to turn it on. Leave it alone until the red light stops flashing, about 30 seconds.</li>
-    <li>Turn it off and on again, wait 10 seconds, then take a photo and check that it saved.</li>
+    <li>Turn it off and on again, wait 10 seconds, then connect it to the Rewindpix app. <strong>Load your film simulations and set the clock again.</strong> An update clears both. Until you do, the camera only says C1, C2 or C3, and your photos get the wrong date.</li>
+    <li>Take a photo and check that it saved with the right date.</li>
     <li>Keep <a href="guide.html" target="_blank">the guide</a> at hand. The camera will look a little different.</li>
   </ol>
 </section>
@@ -95,7 +96,7 @@
 
 <section>
   <h2>Going back</h2>
-  <p>Install the official firmware the same way, and everything added here is gone. This has been done on the tested camera. Any later official update should remove it too. The patched camera still calls itself V1.2.5, so Rewindpix's updater may think there is nothing to do.</p>
+  <p>Install the official firmware the same way, and everything added here is gone. You will need to load your film simulations and set the clock again. This has been done on the tested camera. Any later official update should remove it too. The patched camera still calls itself V1.2.5, so Rewindpix's updater may think there is nothing to do.</p>
   <p><button id="keep" type="button" class="quiet" disabled>Save the official file</button></p>
   <p id="kept" class="status">Open the updater in step 1 first.</p>
 </section>
@@ -105,6 +106,22 @@
   <p>Only the camera's main program. The part that starts the camera and installs updates stays as it was, and so do Wi-Fi and the way JPEGs are developed. This page checks that the finished file is exactly the build that was tested, and won't let you save anything else.</p>
 </section>
 </main>
+
+<dialog id="warning" aria-labelledby="warning-title" aria-describedby="warning-text">
+  <h2 id="warning-title">This could kill your camera</h2>
+  <div id="warning-text">
+    <p><strong>If the update goes wrong, your PS135 may never turn on again.</strong> Nobody has shown yet that it can be repaired.</p>
+    <ul>
+      <li>This has been tested on one camera, a PS135 Alloy on V1.2.5. Don't use it on anything else.</li>
+      <li>Charge the battery first. Never turn the camera off or press anything while it updates.</li>
+      <li>Rewindpix may refuse to repair or replace it.</li>
+    </ul>
+  </div>
+  <div class="go">
+    <button id="cancel" type="button" autofocus>Cancel</button>
+    <button id="accept" type="button">I accept the risk, make the file</button>
+  </div>
+</dialog>
 
 <footer>
   <p>Not made or endorsed by Rewindpix. This page contains no Rewindpix firmware. Packing uses <a href="https://tukaani.org/xz/" rel="noreferrer">liblzma</a>.</p>

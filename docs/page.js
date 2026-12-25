@@ -71,7 +71,11 @@ for (const name of ["dragover", "dragleave", "drop"])
 
 $("understood").addEventListener("change", refresh);
 
-$("make").addEventListener("click", async () => {
+const warning = $("warning");
+$("make").addEventListener("click", () => warning.showModal());
+$("cancel").addEventListener("click", () => warning.close());
+$("accept").addEventListener("click", async () => {
+  warning.close();
   stale();
   busy = true;
   $("file").disabled = true;
