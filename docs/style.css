@@ -12,6 +12,7 @@
 body { margin: 0; background: var(--paper); color: var(--ink); font: 1.0625rem/1.55 system-ui, sans-serif; }
 header, main, footer { max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
 header { padding-top: 2.5rem; }
+.note { margin: 0; padding: .5rem 1.25rem; background: var(--ink); color: var(--paper); text-align: center; font-size: .95rem; font-weight: 600; }
 .bar { position: sticky; top: 0; z-index: 1; background: var(--paper); border-bottom: 1px solid var(--line); }
 .bar div { display: flex; gap: .25rem; max-width: 42rem; margin: 0 auto; padding: 0 1.25rem; }
 .bar a { padding: .75rem .6rem; color: var(--ink); text-decoration: none; border-bottom: 3px solid transparent; }
@@ -41,14 +42,12 @@ figure { margin: 0; }
 figcaption { color: var(--soft); font-size: .95rem; margin-top: .4rem; }
 .guide .bar div, .guide header, .guide main, .guide footer { max-width: 48rem; }
 .camera { margin-top: 1rem; }
-.camera svg { display: block; width: 100%; height: auto; color: var(--soft); }
-.camera .body { fill: var(--card); }
-.camera .label { fill: var(--soft); font: 600 15px system-ui, sans-serif; }
-.camera .lcd { fill: #0d0f12; }
-.camera .dots { image-rendering: pixelated; }
-.camera .key { fill: none; stroke: var(--accent); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.camera .key circle { fill: var(--accent); stroke: none; }
-.camera .key .lead-line { stroke-width: 2; }
+.camera svg { display: block; width: 100%; height: auto; }
+.camera .edge { stroke: #55595e; stroke-width: 3; }
+.camera .label { fill: #d8d6d0; font: 500 44px system-ui, sans-serif; }
+.camera .key { fill: #111213; stroke: var(--accent); stroke-width: 7; }
+.camera .icon { fill: none; stroke: #f1efe9; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.camera .icon circle { fill: #f1efe9; stroke: none; }
 .keys { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
 .keys > div { background: var(--card); border: 2px solid var(--accent); border-radius: .5rem; padding: .9rem 1.1rem; }
 .keys dl, .fine { margin: 0; }

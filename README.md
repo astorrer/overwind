@@ -1,18 +1,23 @@
 # Overwind
 
+**Unofficial. Not made by, endorsed by or connected to Rewindpix.** Please don't ask them
+for help with a patched camera.
+
 A web page that patches the official firmware of the Rewindpix PS135. It adds RAW files,
 manual ISO and shutter speed, and a clearer screen. You open Rewindpix's updater and save
 the patched file. It all happens in the browser. Nothing is uploaded, and no Rewindpix
 firmware is stored here.
 
-It isn't affiliated with or endorsed by Rewindpix. Installing the result is at your own
-risk, and nobody has shown yet that a PS135 that no longer starts can be brought back.
+Installing the result is at your own risk, and nobody has shown yet that a PS135 that no
+longer starts can be brought back.
 
 ## Tested with
 
 | Firmware | Camera |
 | --- | --- |
 | V1.2.5 | PS135 Alloy |
+
+The standard PS135, which isn't an Alloy, has not been tried.
 
 Each official release gets one patch and one valid result, whose SHA-256 is in
 `docs/releases.json`. There are no variations to pick from. A new official release goes

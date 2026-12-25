@@ -6,13 +6,14 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self'; connect-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light dark">
-<title>Overwind: more from your PS135</title>
-<meta name="description" content="Add RAW files, manual ISO and shutter speed to the PS135 camera's own firmware, in your browser.">
+<title>Overwind: an unofficial patch for the PS135</title>
+<meta name="description" content="Unofficial, and not connected to Rewindpix. Add RAW files, manual ISO and shutter speed to the PS135 camera's own firmware, in your browser.">
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="style.css">
 <script type="module" src="page.js"></script>
 </head>
 <body>
+<p class="note">Unofficial. Not made by, endorsed by or connected to Rewindpix.</p>
 <nav class="bar" aria-label="Site">
   <div>
     <a class="name" href="./" aria-current="page">Overwind</a>
@@ -22,13 +23,14 @@
 </nav>
 <header>
   <h1>More from your PS135</h1>
-  <p class="lead">Add RAW files, manual ISO and manual shutter speed to the PS135 camera's own firmware. Your files stay on this computer.</p>
+  <p class="lead">An unofficial patch that adds RAW files, manual ISO and manual shutter speed to the PS135 camera's own firmware. Your files stay on this computer.</p>
+  <p><strong>We are not Rewindpix.</strong> They didn't make this, haven't approved it and aren't responsible for it. Please don't ask them for help with a patched camera. Their names appear here only to say which camera this is for.</p>
 </header>
 
 <main>
 <aside>
   <h2>Read this first</h2>
-  <p>This has been tested on <strong>one camera, a PS135 Alloy</strong>. A bad update could leave yours unable to start, and nobody has shown yet that a PS135 can be brought back from that. It is unofficial, comes with no warranty, and may affect the one you have from Rewindpix.</p>
+  <p>This has been tested on <strong>one camera, a PS135 Alloy</strong>. A bad update could leave yours unable to start, and nobody has shown yet that a PS135 can be brought back from that. It comes with no warranty, and may affect the one you have from Rewindpix.</p>
 </aside>
 
 <section>
@@ -52,7 +54,7 @@
     <thead><tr><th>Firmware</th><th>Camera</th></tr></thead>
     <tbody><tr><td>V1.2.5</td><td>PS135 Alloy</td></tr></tbody>
   </table>
-  <p>Nothing else has been tried. New official firmware won't work here until it has been tested and added.</p>
+  <p>Nothing else has been tried, and that includes the standard PS135 that isn't an Alloy. New official firmware won't work here until it has been tested and added.</p>
 </section>
 
 <section id="install">
@@ -124,7 +126,7 @@
 </dialog>
 
 <footer>
-  <p>Not made or endorsed by Rewindpix. This page contains no Rewindpix firmware. Packing uses <a href="https://tukaani.org/xz/" rel="noreferrer">liblzma</a>.</p>
+  <p>Overwind is not made by, endorsed by or connected to Rewindpix. This page contains no Rewindpix firmware. Packing uses <a href="https://tukaani.org/xz/" rel="noreferrer">liblzma</a>.</p>
 </footer>
 </body>
 </html>
