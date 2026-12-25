@@ -1,0 +1,47 @@
+name: Report a problem
+description: Something went wrong with the site, the patched camera or a RAW file
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Overwind is not made by Rewindpix, and they can't help with it. Everything you write here is public, and so are files you attach. Please don't attach Rewindpix's firmware or updater.
+  - type: dropdown
+    id: about
+    attributes:
+      label: What is it about?
+      options:
+        - Making the patched file
+        - Installing it on the camera
+        - Using the patched camera
+        - Turning RAW files into DNG
+        - Something else
+    validations:
+      required: true
+  - type: dropdown
+    id: camera
+    attributes:
+      label: Which camera?
+      options:
+        - PS135 Alloy
+        - PS135, not Alloy
+        - Another camera
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: firmware
+    attributes:
+      label: Which official firmware did it have before Overwind?
+      placeholder: V1.2.5, or not sure
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what does the camera or page show now?
+    validations:
+      required: true
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and computer, if it is about the site
+      placeholder: Firefox on Windows
