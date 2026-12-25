@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Open PS135 RAW files: RAW to DNG</title>
+<meta name="description" content="Unofficial. Turn the RAW files from a PS135 with Overwind into DNG files that photo apps can open, in your browser.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="raw.js"></script>
+</head>
+<body class="guide">
+<p class="note">Unofficial. Not made by, endorsed by or connected to Rewindpix.</p>
+<nav class="bar" aria-label="Site">
+  <div>
+    <a class="name" href="./">Overwind</a>
+    <a href="./#install">Install</a>
+    <a href="guide.html">Guide</a>
+    <a href="tips.html">Tips</a>
+    <a href="raw.html" aria-current="page">RAW</a>
+  </div>
+</nav>
+<header>
+  <h1>Open your RAW files</h1>
+  <p class="lead">Few photo apps know the PS135's RAW files. This page turns them into DNG, which many can open. Your photos stay on this computer.</p>
+</header>
+
+<main>
+<section aria-labelledby="convert">
+  <h2 id="convert">RAW to DNG</h2>
+  <p>Add the RAW files and the JPEGs with the same names. The JPEG tells us the white balance, the time and the exposure. It works without, but then the white balance is a guess. The easy way is to add the whole card.</p>
+  <label class="drop" id="drop">
+    <input type="file" id="files" multiple>
+    <strong>Choose RAW files and JPEGs</strong>
+    <span>or drop files or folders here</span>
+  </label>
+  <p class="go"><button type="button" class="quiet" id="pick">Choose a folder</button> <button type="button" id="all" hidden>Save all as DNG</button></p>
+  <input type="file" id="folder" webkitdirectory hidden>
+  <p class="status" id="found" role="status"></p>
+  <ul class="photos" id="photos"></ul>
+  <p>Each DNG is 21 MB. With <strong>Save all</strong>, your browser may ask if this page can download several files.</p>
+</section>
+
+<section aria-labelledby="apps">
+  <h2 id="apps">Apps we have tried</h2>
+  <dl class="fine">
+    <dt>darktable</dt>
+    <dd>Works as it is.</dd>
+    <dt>RawTherapee</dt>
+    <dd>Works. In the Raw tab, under Flat-Field, turn on <strong>From Metadata</strong>. Without it, the corners look a little green.</dd>
+    <dt>Others</dt>
+    <dd>We haven't tried Lightroom, Photoshop or phone apps. An app that ignores the lens correction shows slightly green corners.</dd>
+  </dl>
+</section>
+
+<section aria-labelledby="inside">
+  <h2 id="inside">What is in the DNG</h2>
+  <ul>
+    <li><strong>Every pixel, unchanged.</strong> 4000 × 2668, with the sensor's own 10-bit values. Keep the RAW files anyway: this converter may get better.</li>
+    <li><strong>The camera's own color numbers,</strong> so photos start out close to its unfiltered JPEGs, without a film look.</li>
+    <li><strong>A correction for the corners.</strong> The lens and sensor lose some red there. We measured it on one camera, so yours may differ a little.</li>
+  </ul>
+  <p>We have only compared photos taken indoors, by lamp and flash. Colors in daylight may be off.</p>
+</section>
+</main>
+
+<footer>
+  <p>Made for RAW files from a PS135 Alloy with Overwind. Overwind is not made by, endorsed by or connected to Rewindpix.</p>
+</footer>
+</body>
+</html>

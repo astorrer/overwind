@@ -1,24 +1,9 @@
+import { start } from "./ask.js";
 import { LARGEST } from "./find.js";
 
 const $ = (id) => document.getElementById(id);
-const worker = new Worker(new URL("worker.js", import.meta.url), { type: "module" });
-const waiting = new Map();
-let count = 0, opened = 0, link = null, ready = false, busy = false;
-
-worker.onmessage = ({ data: { id, result, error } }) => {
-  const { resolve, reject } = waiting.get(id);
-  waiting.delete(id);
-  error ? reject(new Error(error)) : resolve(result);
-};
-worker.onerror = () => {
-  for (const { reject } of waiting.values()) reject(new Error("This browser could not start the patcher. Try a current one."));
-  waiting.clear();
-};
-const ask = (task, value) =>
-  new Promise((resolve, reject) => {
-    waiting.set(++count, { resolve, reject });
-    worker.postMessage({ id: count, task, value });
-  });
+const ask = start("worker.js", "This browser could not start the patcher. Try a current one.");
+let opened = 0, link = null, ready = false, busy = false;
 
 function say(where, text, kind = "") {
   $(where).textContent = text;

@@ -57,6 +57,31 @@ the low bits first, black near 64, RGGB. Two 144-byte frame descriptors follow, 
 and that of the picture behind the JPEG. The frame number is at 0x18 and the time in
 microseconds at 0x20. Both match when the files show the same frame.
 
+`docs/raw.html` turns them into DNG in the browser. The pixels stay as they are. The color
+matrices and white balance come from the tuning in V1.2.5. The firmware's own lens shading
+tables are blank, so the falloff of red toward the corners is measured, over 64 photos from
+one camera, and stored as a gain map. darktable 5.8 applies it, RawTherapee 5.13 does with
+Flat-Field > From Metadata on, and LibRaw 0.22 ignores it. Darkening toward the corners is
+not corrected, and colors in daylight are untested.
+
+darktable can also open a `.RAW` as it is, if its `rawspeed/cameras.xml` describes one, but
+without white balance or a color matrix, so it comes out green:
+
+```xml
+<Camera make="Rewindpix" model="PS135" mode="chdk">
+  <CFA2 width="2" height="2"><ColorRow y="0">RG</ColorRow><ColorRow y="1">GB</ColorRow></CFA2>
+  <Crop x="0" y="0" width="0" height="0"/>
+  <Sensor black="64" white="1023"/>
+  <Hints>
+    <Hint name="filesize" value="13340288"/>
+    <Hint name="full_width" value="4000"/>
+    <Hint name="full_height" value="2668"/>
+    <Hint name="bits" value="10"/>
+    <Hint name="order" value="plain"/>
+  </Hints>
+</Camera>
+```
+
 ## How it is laid out
 
 | Place | What it is |
@@ -64,6 +89,7 @@ microseconds at 0x20. Both match when the files show the same frame.
 | `docs/` | The page. `find.js` finds the firmware inside the updater, `patcher.js` patches it, `releases.json` has the changes |
 | `docs/guide.html`, `docs/screens/` | How to use the patched camera. The screens come from the emulator: `uv run --script patch/screens.py --update` |
 | `docs/tips.html` | What we know about the camera's files, names and webcam mode |
+| `docs/raw.html` | Turns RAW files into DNG. `dng.js` does the work, `raw-worker.js` runs it beside the page |
 | `packer/` | Source of `docs/packer.wasm`: liblzma 5.8.4, so the packed bytes are always the same |
 | `patch/` | Source of the patch, in four layers, and its tests |
 | `tests/` | Tests of the page's code |

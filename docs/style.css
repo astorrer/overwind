@@ -19,6 +19,7 @@ header { padding-top: 2.5rem; }
 .bar a:hover { color: var(--accent); }
 .bar a[aria-current]:not(.name) { border-color: var(--accent); }
 .bar .name { font-weight: 700; margin-right: auto; padding-left: 0; }
+@media (max-width: 24rem) { .bar div { gap: 0; padding: 0 1rem; } .bar a { padding: .75rem .4rem; font-size: .95rem; } }
 .jump { display: flex; flex-wrap: wrap; gap: .5rem; }
 .jump a { padding: .4rem .8rem; border: 1px solid var(--line); border-radius: .4rem; background: var(--card); text-decoration: none; }
 .jump a:hover { border-color: var(--accent); }
@@ -85,6 +86,12 @@ figcaption { color: var(--soft); font-size: .95rem; margin-top: .4rem; }
 .drop input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
 .drop strong, .drop span { display: block; }
 .drop span, .sum { color: var(--soft); }
+.photos { list-style: none; padding: 0; margin: 1rem 0; }
+.photos li { display: grid; grid-template-columns: 7.5rem 1fr auto; gap: .5rem 1rem; align-items: center; padding: .75rem 0; margin: 0; border-bottom: 1px solid var(--line); }
+.photos canvas { display: block; width: 100%; height: auto; background: var(--line); border-radius: .3rem; }
+.photos strong { display: block; overflow-wrap: anywhere; }
+.how { color: var(--soft); font-size: .95rem; }
+@media (max-width: 34rem) { .photos li { grid-template-columns: 5.5rem 1fr; } .photos button { grid-column: 2; justify-self: start; } }
 .features { list-style: none; padding: 0; margin: 0 0 1rem; background: var(--card); border: 1px solid var(--line); border-radius: .5rem; }
 .features li { padding: 1rem 1.25rem; margin: 0; }
 .features li + li { border-top: 1px solid var(--line); }
