@@ -53,6 +53,7 @@ microseconds at 0x20. Both match when the files show the same frame.
 | Place | What it is |
 | --- | --- |
 | `docs/` | The page. `find.js` finds the firmware inside the updater, `patcher.js` patches it, `releases.json` has the changes |
+| `docs/guide.html`, `docs/screens/` | How to use the patched camera. The screens come from the emulator: `uv run --script patch/screens.py --update` |
 | `packer/` | Source of `docs/packer.wasm`: liblzma 5.8.4, so the packed bytes are always the same |
 | `patch/` | Source of the patch, in four layers, and its tests |
 | `tests/` | Tests of the page's code |

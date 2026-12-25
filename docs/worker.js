@@ -21,6 +21,9 @@ const tasks = {
     found = await find(data, await releases);
     return found && { version: found.release.version };
   },
+  async official() {
+    return found.image;
+  },
   async patch() {
     return { image: await patch(found.image, found.release, await module), sum: found.release.patched };
   },

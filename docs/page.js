@@ -27,6 +27,7 @@ function say(where, text, kind = "") {
 
 function refresh() {
   $("make").disabled = busy || !ready || !$("understood").checked;
+  $("keep").disabled = busy || !ready;
 }
 
 /** What was made belongs to the last file. */
@@ -49,6 +50,7 @@ async function open(file) {
     const what = await ask("open", file);
     if (mine !== opened) return;
     ready = Boolean(what?.version);
+    say("kept", ready ? "Keep it somewhere safe before you install anything." : "Open the updater in step 1 first.");
     if (ready) say("found", `Official ${what.version} found, and it is intact.`, "good");
     else if (what) say("found", "This firmware is already patched. Start from the official one.", "bad");
     else say("found", "There is no firmware in that file that this patch was made for.", "bad");
@@ -88,6 +90,18 @@ $("make").addEventListener("click", async () => {
   busy = false;
   $("file").disabled = false;
   refresh();
+});
+
+$("keep").addEventListener("click", async () => {
+  try {
+    const url = URL.createObjectURL(new Blob([await ask("official")], { type: "application/octet-stream" }));
+    // Another name, so the two can't be mixed up in the downloads folder.
+    Object.assign(document.createElement("a"), { href: url, download: "official-FW_X94A.bin" }).click();
+    setTimeout(() => URL.revokeObjectURL(url), 60000);
+    say("kept", "Saved as official-FW_X94A.bin. To go back, rename it to FW_X94A.bin and install it as in step 3.");
+  } catch (error) {
+    say("kept", error.message, "bad");
+  }
 });
 
 refresh();

@@ -7,6 +7,7 @@ python3 image.py
 jobs=$(nproc)
 [ "$jobs" -gt 2 ] && jobs=$((jobs - 2))
 {
+    echo screens.py
     uv run -q --script image_test.py --list | sort -r | sed 's/^/image_test.py /'  # Slow ones first
     grep -o '^class [A-Za-z]*Tests' firmware_emulator.py | sed 's/class /firmware_emulator.py /'
 } | xargs -P "$jobs" -L1 sh -c '

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Using Overwind on the PS135</title>
+<meta name="description" content="What the buttons do and what the screen shows on a PS135 camera with Overwind.">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="guide">
+<header>
+  <p class="back"><a href="./">Overwind</a></p>
+  <h1>Using your camera</h1>
+  <p class="lead">Everything new is on the two buttons you already have. If something looks different, it is probably here.</p>
+</header>
+
+<main>
+<section aria-labelledby="buttons">
+  <h2 id="buttons">The buttons</h2>
+  <figure class="camera">
+    <svg viewBox="0 0 640 392" role="img" aria-label="The back of the camera. The Wi-Fi button is at the bottom left, the M button at the bottom right, and the screen in the middle.">
+      <g fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round">
+        <path class="body" d="M22 66a26 26 0 0 1 26-26h282c18 0 20 28 40 28h222a26 26 0 0 1 26 26v236a26 26 0 0 1-26 26H48a26 26 0 0 1-26-26z"/>
+        <path d="M196 40V28h76v12M402 68V56h72v12M414 56V42h48v14"/>
+        <rect x="46" y="62" width="116" height="78" rx="14"/>
+        <rect x="64" y="78" width="80" height="46" rx="7"/>
+        <circle cx="186" cy="124" r="4.5"/>
+        <path d="M618 146H520a14 14 0 0 1-14-14V68"/>
+        <rect x="526" y="98" width="78" height="18" rx="4"/>
+        <path d="M538 98v18M550 98v18M562 98v18M574 98v18M586 98v18"/>
+        <rect x="452" y="184" width="34" height="78" rx="17"/>
+        <circle cx="469" cy="223" r="14"/>
+        <path d="M461 223h16"/>
+      </g>
+      <g class="label"><text x="498" y="204">C1</text><text x="498" y="229">C2</text><text x="498" y="254">C3</text></g>
+      <rect class="lcd" x="184" y="154" width="250" height="134" rx="12"/>
+      <image class="dots" x="196" y="164" width="226" height="113" href="screens/photo-both.png"/>
+      <g class="key">
+        <rect x="70" y="292" width="46" height="46" rx="11"/>
+        <path d="M80 311a19 19 0 0 1 26 0M85 317a12 12 0 0 1 16 0"/><circle cx="93" cy="324" r="2.5"/>
+        <rect x="524" y="292" width="46" height="46" rx="11"/>
+        <path d="M537 325v-20l10 13 10-13v20"/>
+        <path class="lead-line" d="M93 338v52M547 338v52"/>
+      </g>
+    </svg>
+    <div class="keys">
+      <div>
+        <h3>Wi-Fi</h3>
+        <dl>
+          <div class="new"><dt>Tap twice</dt><dd>Set the ISO. With the flash on, set the flash.</dd></div>
+          <div class="new"><dt>Hold, while setting the ISO</dt><dd>Go on to the shutter speed</dd></div>
+          <div><dt>Tap, in a menu</dt><dd>Previous</dd></div>
+          <div><dt>Hold</dt><dd>Turn on Wi-Fi for the app</dd></div>
+        </dl>
+      </div>
+      <div>
+        <h3>M</h3>
+        <dl>
+          <div class="new"><dt>Tap twice</dt><dd>Turn RAW on or off</dd></div>
+          <div><dt>Tap</dt><dd>Switch between film and in-camera mode</dd></div>
+          <div><dt>Tap, in a menu</dt><dd>Next</dd></div>
+          <div><dt>Hold</dt><dd>Set the exposure, from −2 to +2</dd></div>
+        </dl>
+      </div>
+    </div>
+    <figcaption><span class="tag">New</span> marks what Overwind adds. Hold both buttons to turn the camera off, as before.</figcaption>
+  </figure>
+</section>
+
+<section aria-labelledby="manual">
+  <h2 id="manual">Set the ISO and shutter speed</h2>
+  <p>Do this with the flash off. A menu closes by itself about two seconds after your last tap, and keeps what you chose.</p>
+  <ol class="steps">
+    <li><img class="screen" src="screens/menu-iso-auto.png" alt="ISO AUTO" width="256" height="128"><p><strong>Tap Wi-Fi twice.</strong> The ISO menu opens.</p></li>
+    <li><img class="screen" src="screens/menu-iso.png" alt="ISO 800" width="256" height="128"><p><strong>Tap M or Wi-Fi</strong> to go up or down. AUTO, then 100 to 3200.</p></li>
+    <li><img class="screen" src="screens/menu-time-auto.png" alt="SHUTTER AUTO" width="256" height="128"><p><strong>Hold Wi-Fi</strong> for up to a second, until this appears. Then let go.</p></li>
+    <li><img class="screen" src="screens/menu-time.png" alt="1/250" width="256" height="128"><p><strong>Tap M or Wi-Fi</strong> to go up or down. AUTO, then 1/30 to 1/1000.</p></li>
+  </ol>
+  <p>Set only one, and the camera works out the other. Set both, and the brightness is up to you. Both go back to AUTO each time the camera turns on.</p>
+</section>
+
+<section aria-labelledby="screen">
+  <h2 id="screen">What the top row shows</h2>
+  <p>The film name, roll and photo counts have not moved. The space above them now shows what your next photo will use.</p>
+  <ul class="shots">
+    <li><img class="screen" src="screens/photo.png" alt="RAW beside the battery" width="256" height="128"><p><strong>RAW</strong> A RAW file is saved with every photo.</p></li>
+    <li><img class="screen" src="screens/photo-raw-off.png" alt="Only the battery" width="256" height="128"><p><strong>Nothing</strong> RAW is off, and everything else is automatic.</p></li>
+    <li><img class="screen" src="screens/photo-iso.png" alt="ISO 800 at the left" width="256" height="128"><p><strong>ISO 800</strong> You set the ISO. The camera picks the shutter speed.</p></li>
+    <li><img class="screen" src="screens/photo-time.png" alt="1/250 at the left" width="256" height="128"><p><strong>1/250</strong> You set the shutter speed. The camera picks the ISO.</p></li>
+    <li><img class="screen" src="screens/photo-both.png" alt="800 and 1/250" width="256" height="128"><p><strong>800 and 1/250</strong> You set both.</p></li>
+    <li><img class="screen" src="screens/photo-ev.png" alt="-0.5 beside RAW" width="256" height="128"><p><strong>−0.5</strong> The exposure setting. At 0 it is hidden.</p></li>
+    <li><img class="screen" src="screens/photo-flash.png" alt="ISO 350 at the left" width="256" height="128"><p><strong>ISO 350, flash on</strong> The flash setting. It replaces your own ISO and shutter speed while the flash is on.</p></li>
+  </ul>
+</section>
+
+<section aria-labelledby="flash">
+  <h2 id="flash">Where did MID go?</h2>
+  <p>The flash names were really ISO settings, so the menu now shows the ISO. The flash works exactly as it did. To change it, switch the flash on first, then tap Wi-Fi twice. With the flash off, that sets the ISO for photos without it.</p>
+  <div class="pair">
+    <figure><img class="screen" src="screens/stock-flash-menu.png" alt="MID" width="256" height="128"><figcaption>Before</figcaption></figure>
+    <figure><img class="screen" src="screens/menu-flash.png" alt="ISO 350" width="256" height="128"><figcaption>Now</figcaption></figure>
+  </div>
+  <table>
+    <thead><tr><th>It said</th><th>It says</th></tr></thead>
+    <tbody>
+      <tr><td>AUTO</td><td>ISO AUTO</td></tr>
+      <tr><td>DIM</td><td>ISO 100</td></tr>
+      <tr><td>WEAK</td><td>ISO 150</td></tr>
+      <tr><td>MID</td><td>ISO 350</td></tr>
+      <tr><td>STRONG</td><td>ISO 600</td></tr>
+      <tr><td>BLAST</td><td>ISO 1200</td></tr>
+      <tr><td>NUKE</td><td>ISO 2400</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section aria-labelledby="fine">
+  <h2 id="fine">It isn't broken</h2>
+  <dl class="fine">
+    <dt>The shutter won't fire again right away</dt>
+    <dd>It takes 2 to 3 seconds to save a RAW file. Turn RAW off to shoot faster. Don't turn the camera off while it saves.</dd>
+    <dt>M is slow to change the mode</dt>
+    <dd>It waits half a second to see whether you tap again.</dd>
+    <dt>The photo is much too dark or too bright</dt>
+    <dd>If the top row shows two numbers, such as 800 and 1/250, you set both. Put one back to AUTO, or turn the camera off and on.</dd>
+    <dt>The exposure setting does nothing and isn't shown</dt>
+    <dd>With ISO and shutter speed both set, there is nothing left for it to change.</dd>
+    <dt>There are dark bands across the photo</dt>
+    <dd>That is your lamps flickering. A fast shutter speed catches it. Indoors, use 1/60 or 1/30.</dd>
+    <dt>My ISO is gone</dt>
+    <dd>ISO and shutter speed go back to AUTO when the camera turns off. RAW stays the way you left it.</dd>
+    <dt>It says CARD FULL</dt>
+    <dd>With RAW on, it stops when less than 25 MB is free. Copy your photos off, or turn RAW off.</dd>
+    <dt>The camera still says V1.2.5</dt>
+    <dd>It should. The RAW beside the battery tells you Overwind is there. If it isn't showing, tap M twice.</dd>
+    <dt>Does the Rewindpix app still work?</dt>
+    <dd>Yes. Wi-Fi was left alone, and the app was tried with a patched camera.</dd>
+  </dl>
+</section>
+</main>
+
+<footer>
+  <p>The screens are drawn by the camera's own code in an emulator. Not made or endorsed by Rewindpix.</p>
+</footer>
+</body>
+</html>
