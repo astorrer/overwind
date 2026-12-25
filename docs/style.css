@@ -38,6 +38,8 @@ aside p { margin: 0; }
 a { color: var(--accent); }
 h3 { font-size: 1.05rem; margin: 0 0 .5rem; }
 figure { margin: 0; }
+.photo { margin-top: 1.5rem; }
+.photo img { display: block; width: 100%; height: auto; border-radius: .5rem; }
 .screen { display: block; width: 100%; max-width: 100%; height: auto; padding: 5%; background: #0d0f12; border-radius: .4rem; image-rendering: pixelated; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0 1.25rem; }
 figcaption { color: var(--soft); font-size: .95rem; margin-top: .4rem; }
