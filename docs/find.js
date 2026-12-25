@@ -43,25 +43,26 @@ async function* unzip(data) {
   }
 }
 
-/** Every place the official image could start, by its size and first part, then its hash. */
-async function inside(data, release) {
-  const v = view(data), { size } = release;
-  for (let at = 0; at + size <= data.length; at++) {
-    if (v.getUint32(at + 0x1c, true) !== size) continue;
-    const image = data.slice(at, at + size);
-    if ((await sha256(image)) === release.official) return image;
-  }
+/** Every place an official image could start, by its size, then its hash. */
+async function inside(data, releases) {
+  const v = view(data);
+  for (const release of releases)
+    for (let at = 0; at + release.size <= data.length; at++) {
+      if (v.getUint32(at + 0x1c, true) !== release.size) continue;
+      const image = data.slice(at, at + release.size);
+      if ((await sha256(image)) === release.official) return { release, image };
+    }
   return null;
 }
 
-/** The official image, or null. */
-export async function find(data, release) {
-  const direct = await inside(data, release);
+/** The first of these releases inside the file, or null. */
+export async function find(data, releases) {
+  const direct = await inside(data, releases);
   if (direct) return direct;
   if (data.length > 22 && view(data).getUint32(0, true) === 0x04034b50)
     for await (const file of unzip(data)) {
-      const image = await inside(file, release);
-      if (image) return image;
+      const found = await inside(file, releases);
+      if (found) return found;
     }
   return null;
 }

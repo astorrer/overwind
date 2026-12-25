@@ -7,13 +7,14 @@ import { find } from "../docs/find.js";
 import { sha256 } from "../docs/patcher.js";
 
 const path = process.env.UPDATER;
-const release = JSON.parse(readFileSync(new URL("../docs/v1.2.5.json", import.meta.url)));
+const releases = JSON.parse(readFileSync(new URL("../docs/releases.json", import.meta.url)));
 
 /** A made-up image, and the same kind of release for it. */
 async function sample() {
   const image = new Uint8Array(5000).map((_, i) => i * 7);
   new DataView(image.buffer).setUint32(0x1c, image.length, true);
-  return [image, { size: image.length, official: await sha256(image) }];
+  const other = { size: 4000, official: "0" };
+  return [image, [other, { size: image.length, official: await sha256(image) }]];
 }
 
 function zip(name, data, method) {
@@ -37,7 +38,7 @@ test("alone, inside a program and inside a ZIP", async () => {
   const program = new Uint8Array(20001);
   program.set(image, 7777);
   for (const file of [image, program, zip("a.exe", program, 8), zip("a.exe", program, 0), zip("a.bin", image, 8)])
-    assert.deepEqual(await find(file, made), image);
+    assert.deepEqual(await find(file, made), { release: made[1], image });
 });
 
 test("anything else is nothing", async () => {
@@ -50,6 +51,7 @@ test("anything else is nothing", async () => {
 });
 
 test("the official updater", { skip: !path && "Set UPDATER to its path" }, async () => {
-  const image = await find(new Uint8Array(readFileSync(path)), release);
+  const { release, image } = await find(new Uint8Array(readFileSync(path)), releases);
+  assert.equal(release.version, "V1.2.5");
   assert.equal(await sha256(image), release.official);
 });

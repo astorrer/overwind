@@ -1,16 +1,10 @@
-// Adds options to an official PS135 firmware file. Everything happens in memory, here.
-// The same steps as Plenka's engine/firmware_patch.py, and the same bytes come out.
-
-export const OPTIONS = ["raw", "font", "screen", "manual"];
-export const LARGEST = 0x1000000; // Releases are about 3.3 MB
+// Patches an official PS135 firmware file. Everything happens in memory, here.
+// The same steps as patch/image.py, and the same bytes come out.
 
 const ENTRY = 164; // The application's row in the image's table: offset, size, kind
 const PARTITION = 0x2c0000;
 const IMAGE_SUM = 0x24, IMAGE_SIZE = 0x1c, APP_SIZE = 0x268, APP_SUM = 0x26e, BLOCK_SUM = 4;
 const DICTIONARY = 0x100000;
-
-/** Something the person can act on. Anything else thrown is a fault of ours. */
-export class Refused extends Error {}
 
 function check(fine, what) {
   if (!fine) throw new Error(what);
@@ -90,40 +84,26 @@ function join(module, official, app) {
   return image;
 }
 
-/** Write groups of changes. No two may touch the same byte. */
-function put(app, ...groups) {
-  const taken = new Set();
-  for (const changes of groups)
-    for (const [where, hex] of Object.entries(changes)) {
-      const at = parseInt(where, 16);
-      check(at + hex.length / 2 <= app.length, "A change is outside the application");
-      for (let i = 0; i < hex.length / 2; i++) {
-        check(!taken.has(at + i), "Two changes touch the same byte");
-        taken.add(at + i);
-        app[at + i] = parseInt(hex.slice(2 * i, 2 * i + 2), 16);
-      }
-    }
-}
-
-/** Whether this is a file we know: "official", "patched" or null. */
-export async function recognise(file, release) {
+/** Which release this file is, and whether it is patched. Null for anything else. */
+export async function recognise(file, releases) {
   const sum = await sha256(file);
-  if (sum === release.official) return "official";
-  return Object.values(release.images).includes(sum) ? "patched" : null;
+  for (const release of releases) {
+    if (sum === release.official) return { release, patched: false };
+    if (sum === release.patched) return { release, patched: true };
+  }
+  return null;
 }
 
-/** The patched image, always one that was tested, byte for byte. */
-export async function patch(official, options, release, module) {
-  const name = [...new Set(options)].sort().join("+");
-  if (!(name in release.images)) throw new Refused("Choose at least one option. Manual needs the screen option.");
-  if ((await recognise(official, release)) !== "official")
-    throw new Refused(`This is not the official ${release.version} file.`);
-  const app = split(module, official), { changes } = release;
-  put(app, ...["raw", "font", "screen"].filter((i) => options.includes(i)).map((i) => changes[i]));
-  // The top of the screen is shared, and manual replaces parts of screen.
-  if (options.includes("raw") && options.includes("screen")) put(app, changes["raw+screen"]);
-  if (options.includes("manual")) put(app, changes.manual);
+/** The patched image: always the one that was tested, byte for byte. */
+export async function patch(official, release, module) {
+  check((await sha256(official)) === release.official, `This is not the official ${release.version}`);
+  const app = split(module, official);
+  for (const [where, hex] of Object.entries(release.changes)) {
+    const at = parseInt(where, 16), bytes = hex.match(/../g).map((i) => parseInt(i, 16));
+    check(at + bytes.length <= app.length, "A change is outside the application");
+    app.set(bytes, at);
+  }
   const image = join(module, official, app);
-  check((await sha256(image)) === release.images[name], "The result is not the firmware that was tested");
+  check((await sha256(image)) === release.patched, "The result is not the firmware that was tested");
   return image;
 }

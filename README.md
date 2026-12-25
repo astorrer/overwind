@@ -1,51 +1,83 @@
 # PS135 patcher
 
-A web page that adds options to the official V1.2.5 firmware of the Rewindpix PS135:
-RAW files, manual ISO and shutter speed, a clearer screen and a plain font. You open
-Rewindpix's updater, pick the options and save the patched file. It all happens in the
-browser. Nothing is uploaded, and no Rewindpix firmware is stored here.
+A web page that patches the official firmware of the Rewindpix PS135. It adds RAW files,
+manual ISO and shutter speed, and a clearer screen. You open Rewindpix's updater and save
+the patched file. It all happens in the browser. Nothing is uploaded, and no Rewindpix
+firmware is stored here.
 
-It isn't affiliated with or endorsed by Rewindpix. It has been tested on one camera, and
-installing the result is at your own risk.
+It isn't affiliated with or endorsed by Rewindpix. Installing the result is at your own
+risk, and nobody has shown yet that a PS135 that no longer starts can be brought back.
 
-## How it works
+## Tested with
 
-| File in `docs/` | What it does |
+| Firmware | Camera |
 | --- | --- |
-| `index.html`, `style.css`, `page.js` | The page |
-| `worker.js` | Runs the slow work away from the page |
-| `find.js` | Finds the official firmware inside the updater, without running it |
-| `patcher.js` | Unpacks it, writes the changes, packs it again |
-| `packer.wasm` | liblzma 5.8.4, built from `build/packer.c` |
-| `v1.2.5.json` | The changes, and the SHA-256 of all 11 possible results |
+| V1.2.5 | PS135 Alloy |
 
-Packing has to give the same bytes every time, because the page only offers a file whose
-SHA-256 is on that list. That is why it uses liblzma itself.
+Each official release gets one patch and one valid result, whose SHA-256 is in
+`docs/releases.json`. There are no variations to pick from. A new official release goes
+on the list once the patch has been ported to it, tested, and run on a real camera.
 
-The changes are written and tested in Plenka (`tests/*_patch.c`), which is private for now.
+## What the patch does
 
-## Try it
+- **RAW.** Each still also saves the sensor's 10-bit RAW as `A:\RAW\<photo name>.RAW`,
+  after the JPEG. The shutter stays locked for 2 to 3 seconds until it is done, so wait
+  before turning the camera off. Double-tapping M turns RAW off or on, and the camera
+  remembers it. A small RAW beside the battery shows when it is on. A single tap on M now
+  waits half a second for a second one. With under 25 MB free, the shutter shows the
+  camera's own CARD FULL and takes nothing.
+- **Manual ISO and shutter.** With the flash off, double-tap Wi-Fi to pick the ISO, from
+  100 to 3200. Then hold Wi-Fi for up to a second to pick the shutter time, from 1/30 to
+  1/1000. Hold it again to close. The camera works out whichever is left on AUTO. With
+  both picked it changes neither. Both go back to AUTO when the camera turns on, and flash
+  shots ignore both. Under mains lighting, short times can show dark bands.
+- **Screen.** The flash menu shows the ISO each setting uses, such as ISO 350 in place of
+  MID, because ISO is all it changes. The letters are X11's public domain 9x15 font. The
+  exposure setting is smaller, and the battery lines up with the text.
+
+It leaves the bootloader, Wi-Fi and JPEG processing alone, and the camera still reports
+the official version number. Installing the official file again removes it.
+
+Not tried on a camera: turning it off during a save, CARD FULL with RAW on, a low
+battery, and every shutter time (1/30 and 1/250 have been).
+
+### RAW files
+
+13,340,288 bytes: 4000 × 2668 pixels, 5000 bytes per row, four pixels in five bytes with
+the low bits first, black near 64, RGGB. Two 144-byte frame descriptors follow, the RAW's
+and that of the picture behind the JPEG. The frame number is at 0x18 and the time in
+microseconds at 0x20. Both match when the files show the same frame.
+
+## How it is laid out
+
+| Place | What it is |
+| --- | --- |
+| `docs/` | The page. `find.js` finds the firmware inside the updater, `patcher.js` patches it, `releases.json` has the changes |
+| `packer/` | Source of `docs/packer.wasm`: liblzma 5.8.4, so the packed bytes are always the same |
+| `patch/` | Source of the patch, in four layers, and its tests |
+| `tests/` | Tests of the page's code |
+
+The patch's C code goes where the firmware keeps serial console commands that nothing
+else uses. `patch/image.py` compiles it, places it and stores the changes.
+
+## Work on it
 
 ```
-python3 -m http.server -d docs 8000
-```
-
-Then open http://localhost:8000. Opening `index.html` as a file does not work.
-
-## Test
-
-```
+python3 -m http.server -d docs 8000    # then open http://localhost:8000
+python3 patch/image.py --update        # after changing the patch: docs/releases.json
+patch/test.sh                          # the patch, in an emulator
 OFFICIAL=V1.2.5.bin UPDATER=updater.zip node --test tests/
+packer/build.sh                        # packer.wasm
 ```
 
-Without those two files, which can't be shared, only the other tests run.
+This needs clang, uv, Node and liblzma. The official files can't be shared, so point
+`PS135_FIRMWARE` at a folder with yours: `V1.2.1D.stock`, `V1.2.4.stock` and
+`V1.2.5.stock`.
 
-## Rebuild
-
-```
-build/build.sh                                  # packer.wasm. Needs curl and uv
-python3 build/release.py ../plenka V1.2.5.bin   # v1.2.5.json, from Plenka
-```
+The emulator runs the camera's own ARM code around each change: the capture and save
+path, button reader, menus, screen drawing, automatic exposure and U-Boot's unpacker.
+Drivers, the sensor and the card are stand-ins. It does not start the whole system, so a
+real camera still has the last word.
 
 ## License
 

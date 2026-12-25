@@ -21,8 +21,27 @@
 <main>
 <aside>
   <h2>Read this first</h2>
-  <p>This has been tested on <strong>one camera</strong>. A bad update could leave yours unable to start, and nobody has shown yet that a PS135 can be brought back from that. It is unofficial, comes with no warranty, and may affect the one you have from Rewindpix.</p>
+  <p>This has been tested on <strong>one camera, a PS135 Alloy</strong>. A bad update could leave yours unable to start, and nobody has shown yet that a PS135 can be brought back from that. It is unofficial, comes with no warranty, and may affect the one you have from Rewindpix.</p>
 </aside>
+
+<section>
+  <h2>What you get</h2>
+  <ul class="features">
+    <li><strong>RAW files</strong> Every photo also saves the sensor's 10-bit RAW, 13 MB each, in a RAW folder. The shutter stays locked for 2 to 3 seconds while it saves. Double-tap M to turn RAW off or on. Few apps can open these files yet.</li>
+    <li><strong>Manual ISO and shutter</strong> With the flash off, double-tap Wi-Fi to set the ISO, 100 to 3200. Then hold Wi-Fi to set the shutter, 1/30 to 1/1000. Both return to AUTO when the camera turns on.</li>
+    <li><strong>A clearer screen</strong> Flash settings show their ISO, such as ISO 350 in place of MID. The letters are plain and the photo screen is tidier.</li>
+  </ul>
+  <p>It comes as one patch. Leave RAW off and ISO and shutter on AUTO, and the camera shoots the way it did before.</p>
+</section>
+
+<section>
+  <h2>Tested with</h2>
+  <table>
+    <thead><tr><th>Firmware</th><th>Camera</th></tr></thead>
+    <tbody><tr><td>V1.2.5</td><td>PS135 Alloy</td></tr></tbody>
+  </table>
+  <p>Nothing else has been tried. New official firmware won't work here until it has been tested and added.</p>
+</section>
 
 <section>
   <h2><span>1</span> Open the official firmware</h2>
@@ -36,21 +55,7 @@
 </section>
 
 <section>
-  <h2><span>2</span> Choose what to add</h2>
-  <div class="options">
-    <label><input type="checkbox" name="option" value="raw" id="raw" checked>
-      <span><strong>RAW files</strong> Every photo also saves the sensor's 10-bit RAW, 13 MB each, in a RAW folder. The shutter stays locked for 2 to 3 seconds while it saves. Double-tap M to turn it off or on. Few apps can open these files yet.</span></label>
-    <label><input type="checkbox" name="option" value="manual" id="manual" checked>
-      <span><strong>Manual ISO and shutter</strong> With the flash off, double-tap Wi-Fi to set the ISO, 100 to 3200. Then hold Wi-Fi to set the shutter, 1/30 to 1/1000. Both return to AUTO when the camera turns on. Needs the clearer screen.</span></label>
-    <label><input type="checkbox" name="option" value="screen" id="screen" checked>
-      <span><strong>Clearer screen</strong> Flash settings show their ISO, such as ISO 350 in place of MID. The photo screen is tidier.</span></label>
-    <label><input type="checkbox" name="option" value="font" id="font" checked>
-      <span><strong>Plain font</strong> Sans-serif letters in place of the serif ones.</span></label>
-  </div>
-</section>
-
-<section>
-  <h2><span>3</span> Make the file</h2>
+  <h2><span>2</span> Make the file</h2>
   <label class="agree"><input type="checkbox" id="understood"> <span>I understand this could stop my camera from working.</span></label>
   <button id="make" type="button" disabled>Make the patched firmware</button>
   <p id="made" class="status" role="status"></p>
@@ -61,25 +66,25 @@
 </section>
 
 <section>
-  <h2><span>4</span> Install it</h2>
+  <h2><span>3</span> Install it</h2>
   <ol>
     <li>Your camera should already be on V1.2.5. If it isn't, update it with the official updater first.</li>
     <li>Charge the battery, connect the camera over USB and copy your photos off it.</li>
     <li>Copy the file onto the camera, next to the DCIM folder. It must be named exactly <code>FW_X94A.bin</code>, so check your browser didn't add a (1).</li>
     <li>Eject the camera safely and unplug it.</li>
     <li>Wind it to turn it on. Leave it alone until the red light stops flashing, about 30 seconds.</li>
-    <li>Take a photo and check that it saved.</li>
+    <li>Turn it off and on again, wait 10 seconds, then take a photo and check that it saved.</li>
   </ol>
 </section>
 
 <section>
   <h2>Going back</h2>
-  <p>Install the official V1.2.5 with Rewindpix's updater. That should replace everything added here, as should any later official update, but going back has not been tried yet. The patched camera still calls itself V1.2.5.</p>
+  <p>Install the official V1.2.5 with Rewindpix's updater. That replaces everything added here, and so should any later official update. The patched camera still calls itself V1.2.5.</p>
 </section>
 
 <section>
   <h2>What it changes</h2>
-  <p>Only the camera's main program. The part that starts the camera and installs updates stays as it was, and so do Wi-Fi and the way JPEGs are developed. Every combination was tested in an emulator. All four options together have also run on a real camera. This page checks that the finished file is exactly one of those builds, and won't let you save anything else.</p>
+  <p>Only the camera's main program. The part that starts the camera and installs updates stays as it was, and so do Wi-Fi and the way JPEGs are developed. This page checks that the finished file is exactly the build that was tested, and won't let you save anything else.</p>
 </section>
 </main>
 
