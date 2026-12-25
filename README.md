@@ -39,7 +39,8 @@ It leaves the bootloader, Wi-Fi and JPEG processing alone, and the camera still 
 the official version number. Installing the official file again removes it.
 
 Installing any firmware clears the film simulations and the clock. Connect to the
-Rewindpix app afterwards and set both again. Until then the camera only says C1, C2 or
+Rewindpix app afterwards, which sets the clock by itself, and load the film simulations
+again. Until then the camera only says C1, C2 or
 C3, and photos get the wrong date.
 
 Not tried on a camera: turning it off during a save, CARD FULL with RAW on, a low
