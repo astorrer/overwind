@@ -1,4 +1,4 @@
-# PS135 patcher
+# Overwind
 
 A web page that patches the official firmware of the Rewindpix PS135. It adds RAW files,
 manual ISO and shutter speed, and a clearer screen. You open Rewindpix's updater and save
