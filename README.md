@@ -57,12 +57,13 @@ the low bits first, black near 64, RGGB. Two 144-byte frame descriptors follow, 
 and that of the picture behind the JPEG. The frame number is at 0x18 and the time in
 microseconds at 0x20. Both match when the files show the same frame.
 
-`docs/raw.html` turns them into DNG in the browser. The pixels stay as they are. The color
-matrices and white balance come from the tuning in V1.2.5. The firmware's own lens shading
-tables are blank, so the falloff of red toward the corners is measured, over 64 photos from
-one camera, and stored as a gain map. darktable 5.8 applies it, RawTherapee 5.13 does with
-Flat-Field > From Metadata on, and LibRaw 0.22 ignores it. Darkening toward the corners is
-not corrected, and colors in daylight are untested.
+`docs/raw.html` turns them into DNG in the browser. Hot pixels are filled in, the others
+stay as they are. The color matrices and white balance come from the tuning in V1.2.5.
+The firmware's own lens shading tables are blank, so the falloff of red toward the
+corners is measured, over 64 photos from one camera, and stored as a gain map. darktable
+5.8 applies it, RawTherapee 5.13 does with Flat-Field > From Metadata on, and LibRaw
+0.22 ignores it. Darkening toward the corners is not corrected, and colors in daylight
+are untested.
 
 darktable can also open a `.RAW` as it is, if its `rawspeed/cameras.xml` describes one, but
 without white balance or a color matrix, so it comes out green:

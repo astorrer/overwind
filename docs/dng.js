@@ -1,5 +1,5 @@
-// Turn a RAW file from a patched PS135 into a DNG. No pixel is lost: DNG holds the same
-// sensor values, and the correction for the lens is stored beside them.
+// Turn a RAW file from a patched PS135 into a DNG. DNG holds the sensor's own values, with
+// only the hot pixels filled in. The correction for the lens is stored beside them.
 export const WIDTH = 4000, HEIGHT = 2668;
 const STRIDE = 5000, BLACK = 64, WHITE = 1023;
 export const SIZE = STRIDE * HEIGHT;
@@ -33,6 +33,35 @@ export function pixels(bytes) {
     out[to++] = d >> 6 | e << 2;
   }
   return out;
+}
+
+/** Fill in the hot pixels: a few of the sensor's pixels glow by themselves, as white or
+ * colored dots, and more so at slow speeds. Changes sensor, and returns how many it filled in.
+ * A hot pixel stands far above the eight around it of its own color, compared to how much
+ * those differ, so noise and texture stay. The lens spreads a real point of light, such as a
+ * star, over the pixels that touch it. A hot pixel is alone. */
+export function cool(sensor) {
+  const same = [-2 * WIDTH - 2, -2 * WIDTH, -2 * WIDTH + 2, -2, 2, 2 * WIDTH - 2, 2 * WIDTH, 2 * WIDTH + 2];
+  let count = 0;
+  for (let y = 3; y < HEIGHT - 3; y++)
+    for (let x = 3; x < WIDTH - 3; x++) {
+      const at = y * WIDTH + x, value = sensor[at];
+      if (value - sensor[at - 2] <= 20 || value - sensor[at + 2] <= 20) continue;
+      let low = WHITE, high = 0, sum = 0;
+      for (const step of same) {
+        const v = sensor[at + step];
+        sum += v;
+        if (v < low) low = v;
+        if (v > high) high = v;
+      }
+      const above = value - high;
+      if (above <= 20 || above <= 2 * (high - low)) continue;
+      const touching = (step) => (sensor[at - step] + sensor[at + step] - sensor[at - 3 * step] - sensor[at + 3 * step]) / 2;
+      if (Math.max(touching(1), touching(WIDTH)) > above / 4) continue;
+      sensor[at] = Math.round(sum / 8);
+      count++;
+    }
+  return count;
 }
 
 /** Between the four nearest points of a grid. x and y go from 0 to 1. */

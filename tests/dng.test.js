@@ -1,7 +1,7 @@
 // node --test tests/dng.test.js
 import assert from "node:assert/strict";
 import test from "node:test";
-import { HEIGHT, SIZE, WIDTH, details, dng, grayOf, likeness, pixels, shrink } from "../docs/dng.js";
+import { HEIGHT, SIZE, WIDTH, cool, details, dng, grayOf, likeness, pixels, shrink } from "../docs/dng.js";
 
 /** Pack 10-bit values the way the camera does. */
 function pack(sensor) {
@@ -38,6 +38,31 @@ test("pixels come out as they went in", () => {
   const sensor = new Uint16Array(WIDTH * HEIGHT).map((_, i) => (i * 7919) & 1023);
   assert.deepEqual(pixels(pack(sensor)), sensor);
   assert.throws(() => pixels(new Uint8Array(1000)), /not a RAW file/);
+});
+
+test("hot pixels go, and everything else stays", () => {
+  const flat = () => new Uint16Array(WIDTH * HEIGHT).map((_, i) => 100 + ((i * 7919) % 11));
+  const at = (x, y) => y * WIDTH + x;
+  const sensor = flat();
+  const hot = [at(100, 100), at(101, 200), at(300, 301), at(401, 401), at(3, 3), at(WIDTH - 4, HEIGHT - 4)];
+  for (const i of hot) sensor[i] = 300;
+  sensor[at(500, 500)] = 1023;
+  // A star, a thin line and an edge.
+  const star = [[0, 0, 400], [1, 0, 250], [-1, 0, 250], [0, 1, 250], [0, -1, 250]];
+  for (const [x, y, v] of star) sensor[at(1000 + x, 1000 + y)] = v;
+  for (let y = 1200; y < 1300; y++) sensor[at(1200, y)] = 500;
+  for (let y = 1400; y < 1500; y++) for (let x = 1400; x < 1500; x++) sensor[at(x, y)] = 600;
+  const before = sensor.slice();
+  assert.equal(cool(sensor), hot.length + 1);
+  for (const i of [...hot, at(500, 500)]) {
+    assert.ok(sensor[i] >= 100 && sensor[i] <= 110);
+    sensor[i] = before[i];
+  }
+  assert.deepEqual(sensor, before);
+  // Noise with a wide spread is not a hot pixel.
+  const noisy = flat().map((v, i) => v + ((i * 2654435761) >>> 0) % 200), same = noisy.slice();
+  assert.equal(cool(noisy), 0);
+  assert.deepEqual(noisy, same);
 });
 
 test("the DNG holds the same pixels, and what the JPEG said", () => {

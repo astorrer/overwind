@@ -44,7 +44,9 @@ const tasks = {
     return { ...small, data: raw.preview(small, gray), gray, from, info, matched: Boolean(plain) };
   },
   async make({ file, gray, info }) {
-    return raw.dng(raw.pixels(await read(file)), file.name, gray, info);
+    const sensor = raw.pixels(await read(file));
+    raw.cool(sensor);
+    return raw.dng(sensor, file.name, gray, info);
   },
 };
 
